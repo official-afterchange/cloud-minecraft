@@ -1,0 +1,5 @@
+# JitPack build of this fork: only the modules SpellEngine uses.
+jdk:
+  - openjdk25
+install:
+  - ./gradlew :cloud-minecraft-bom:publishToMavenLocal :cloud-brigadier:publishToMavenLocal :cloud-bukkit:publishToMavenLocal :cloud-paper:publishToMavenLocal :cloud-minecraft-extras:publishToMavenLocal -x javadoc
