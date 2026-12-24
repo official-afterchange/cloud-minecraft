@@ -91,13 +91,16 @@ public final class MinecraftArgumentTypes {
         private static final Map<String, String> CLASS_NAMES = new HashMap<>();
 
         static {
+            CLASS_NAMES.put("angle", "AngleArgument");
             CLASS_NAMES.put("block_predicate", "blocks.BlockPredicateArgument");
             CLASS_NAMES.put("entity", "EntityArgument");
             CLASS_NAMES.put("item_predicate", "item.ItemPredicateArgument");
             CLASS_NAMES.put("item_stack", "item.ItemArgument");
             CLASS_NAMES.put("message", "MessageArgument");
+            CLASS_NAMES.put("nbt_path", "NbtPathArgument");
             CLASS_NAMES.put("resource_key", "ResourceArgument"); // resource_key was merged into resource
             CLASS_NAMES.put("resource_location", "IdentifierArgument");
+            CLASS_NAMES.put("rotation", "coordinates.RotationArgument");
             CLASS_NAMES.put("uuid", "UuidArgument");
             CLASS_NAMES.put("vec2", "coordinates.Vec2Argument");
             CLASS_NAMES.put("vec3", "coordinates.Vec3Argument");
