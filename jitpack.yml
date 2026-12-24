@@ -1,5 +1,7 @@
-# JitPack build of this fork: only the modules SpellEngine uses.
-jdk:
-  - openjdk25
+# Builds the modules SpellEngine uses on https://jitpack.io (com.github.official-afterchange.cloud-minecraft:<module>:<commit>).
+# Built with Java 25, which JitPack does not provide: download Temurin 25 first.
+before_install:
+  - curl -sSL "https://api.adoptium.net/v3/binary/latest/25/ga/linux/x64/jdk/hotspot/normal/eclipse" -o jdk25.tar.gz
+  - mkdir -p jdk25 && tar -xzf jdk25.tar.gz -C jdk25 --strip-components=1
 install:
-  - ./gradlew :cloud-minecraft-bom:publishToMavenLocal :cloud-brigadier:publishToMavenLocal :cloud-bukkit:publishToMavenLocal :cloud-paper:publishToMavenLocal :cloud-minecraft-extras:publishToMavenLocal -x javadoc
+  - JAVA_HOME="$PWD/jdk25" ./gradlew :cloud-minecraft-bom:publishToMavenLocal :cloud-brigadier:publishToMavenLocal :cloud-bukkit:publishToMavenLocal :cloud-paper:publishToMavenLocal :cloud-minecraft-extras:publishToMavenLocal
